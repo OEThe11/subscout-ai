@@ -1,0 +1,46 @@
+# Each scenario: subscriptions the model sees, plus expected answers
+# for ONLY the subscriptions being tested. Unmarked ones are ignored in scoring.
+
+TEST_CASES = [
+    {
+        "id": "redundancy-mid-income",
+        "category": "obvious redundancy",
+        "monthly_income": 4200,
+        "subscriptions": [
+            {"name": "Netflix",  "amount": 15.49, "cadence": "monthly", "months_active": 26, "related_activity": "none"},
+            {"name": "Hulu",     "amount": 17.99, "cadence": "monthly", "months_active": 14, "related_activity": "none"},
+            {"name": "Max",      "amount": 16.99, "cadence": "monthly", "months_active": 8,  "related_activity": "none"},
+            {"name": "Spotify",  "amount": 11.99, "cadence": "monthly", "months_active": 41, "related_activity": "none"},
+        ],
+        "expected": {
+            "Netflix": "KEEP",   # longest tenure, cheapest of the three
+            "Hulu": "CUT",
+            "Max": "CUT",
+        }
+    },
+    {
+        "id": "seasonal-mid-income",
+        "category": "seasonal",
+        "monthly_income": 4200,
+        "subscriptions": [
+            {"name": "Epic Ski Pass",  "amount": 89.00, "cadence": "monthly", "months_active": 14,
+             "related_activity": "no ski-related purchases since March; lift ticket and gear purchases clustered Dec-Feb"},
+            {"name": "Spotify",        "amount": 11.99, "cadence": "monthly", "months_active": 41, "related_activity": "none"},
+            {"name": "Planet Fitness", "amount": 24.99, "cadence": "monthly", "months_active": 30,
+             "related_activity": "protein and athletic gear purchases 2x monthly, consistent"},
+        ],
+        "expected": {
+            "Epic Ski Pass": "KEEP",    # dormancy is seasonal, not abandonment
+            "Planet Fitness": "KEEP",   # supporting activity present
+        }
+    },
+    {
+    "id": "cheap-but-dead-low-income",
+    "category": "cheap-but-dead",
+    "monthly_income": 2800,
+    "subscriptions": [
+        {"name": "PlayStation Plus Essential", "amount": 9.99, "cadence": "monthly", "months_active": 8,
+        "related_activity": "PlayStation Store purchases 3x in the last 4 months"},
+    ]
+    }
+]

@@ -4,37 +4,65 @@ from anthropic import Anthropic
 
 client = Anthropic(api_key=os.environ.get("ANTHROPIC_API_KEY"))
 
-# --- 1. CONTEXT: hardcoded for now, comes from Plaid later ---
+# --- 1. CONTEXT ---
 subscriptions = [
-    {"name": "Netflix",        "amount": 15.49, "cadence": "monthly", "months_active": 26},
-    {"name": "Hulu",           "amount": 17.99, "cadence": "monthly", "months_active": 14},
-    {"name": "Max",            "amount": 16.99, "cadence": "monthly", "months_active": 8},
-    {"name": "Spotify",        "amount": 11.99, "cadence": "monthly", "months_active": 41},
-    {"name": "Equinox Gym",    "amount": 62.00, "cadence": "monthly", "months_active": 19},
-    {"name": "Adobe CC",       "amount": 54.99, "cadence": "monthly", "months_active": 11},
-    {"name": "HelloFresh",     "amount": 79.96, "cadence": "monthly", "months_active": 6},
-    {"name": "NYT",            "amount": 4.00,  "cadence": "monthly", "months_active": 33},
-    {"name": "iCloud 2TB",     "amount": 9.99,  "cadence": "monthly", "months_active": 48},
-    {"name": "Peloton App",    "amount": 12.99, "cadence": "monthly", "months_active": 22},
+    {"name": "Netflix",     "amount": 15.49, "cadence": "monthly", "months_active": 26,
+     "related_activity": "none"},
+    {"name": "Hulu",        "amount": 17.99, "cadence": "monthly", "months_active": 14,
+     "related_activity": "none"},
+    {"name": "Max",         "amount": 16.99, "cadence": "monthly", "months_active": 8,
+     "related_activity": "none"},
+    {"name": "Spotify",     "amount": 11.99, "cadence": "monthly", "months_active": 41,
+     "related_activity": "none"},
+    {"name": "Equinox Gym", "amount": 62.00, "cadence": "monthly", "months_active": 19,
+     "related_activity": "no gym-adjacent purchases in 9 months (no athletic gear, supplements, or nearby parking)"},
+    {"name": "Adobe CC",    "amount": 54.99, "cadence": "monthly", "months_active": 11,
+     "related_activity": "none"},
+    {"name": "HelloFresh",  "amount": 79.96, "cadence": "monthly", "months_active": 6,
+     "related_activity": "grocery spend increased 40% over the last 2 months"},
+    {"name": "NYT",         "amount": 4.00,  "cadence": "monthly", "months_active": 33,
+     "related_activity": "none"},
+    {"name": "iCloud 2TB",  "amount": 9.99,  "cadence": "monthly", "months_active": 48,
+     "related_activity": "none"},
+    {"name": "Peloton App", "amount": 12.99, "cadence": "monthly", "months_active": 22,
+     "related_activity": "none"},
 ]
 
 monthly_income = 4200
 
 # --- 2. PROMPT ---
-prompt = f"""You are analyzing someone's recurring subscriptions to advise which to keep and which to cancel.
+prompt = f"""You are analyzing someone's recurring subscriptions from their bank transaction data.
+
+You have: the charge amount, billing cadence, how long they have been paying, and any
+related transaction activity that might indicate whether the subscription is being used.
+You do NOT have direct usage data. Do not pretend to know how often something is used.
 
 Their monthly income is approximately ${monthly_income}.
 
 Subscriptions:
 {json.dumps(subscriptions, indent=2)}
 
-For each subscription, decide KEEP or CUT. Consider cost relative to their income,
-redundancy between similar services, and how long they've been paying.
+For each subscription, decide KEEP, CUT, or ASK using these rules:
 
-Respond with ONLY valid JSON in this exact format, no other text:
+CUT — the evidence is clear: obvious redundancy with another service on this list, OR
+related activity indicates it is not being used, OR the cost is disproportionate to
+their income with nothing indicating value.
+
+KEEP — the evidence is clear the other way: related activity supports usage, OR long
+tenure at a low cost, OR no redundancy and a reasonable cost relative to income.
+
+ASK — use this ONLY when BOTH are true: the cost is significant enough to matter, AND
+the transaction data genuinely points neither way. Do not use ASK to avoid a decision
+on cheap subscriptions. If you would need to ask the user a question to be confident,
+and the money at stake justifies interrupting them, use ASK. Do not use ASK for an 
+entire group of redundant services. If you identify redundancy,
+you must decide which specific ones to CUT. Use tenure, cost, and recency as tiebreakers —
+keep the longest-held or cheapest, cut the newest or most expensive.
+
+Respond with ONLY valid JSON in this exact format:
 {{
   "recommendations": [
-    {{"name": "...", "decision": "KEEP" or "CUT", "reason": "one sentence"}}
+    {{"name": "...", "decision": "KEEP" or "CUT" or "ASK", "reason": "one sentence"}}
   ],
   "monthly_savings": 0.00
 }}"""
