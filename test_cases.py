@@ -41,6 +41,38 @@ TEST_CASES = [
     "subscriptions": [
         {"name": "PlayStation Plus Essential", "amount": 9.99, "cadence": "monthly", "months_active": 8,
         "related_activity": "PlayStation Store purchases 3x in the last 4 months"},
-    ]
+        {"name": "Calm", "amount": 6.99, "cadence": "monthly", "months_active": 15,
+        "related_activity": "has Headspace subscription to talk with an actual Therapist and Gym Membership"}
+    ],
+    "expected": {
+        "PlayStation Plus Essential": "CUT",
+        "Calm": "KEEP"                           #Outside activity validates the subscription
+
     }
+    },
+    {
+    "id": "genuinely-ambiguous-mid-income",
+    "category": "genuinely-ambiguous",
+    "monthly_income": 4200,
+    "subscriptions": [
+        {"name": "Shutterstock", "amount": 79.99, "cadence": "monthly", "months_active": 3,
+        "related_activity": "no design tool or creative software subscriptions; no freelance or client income deposits"},
+    ],
+    "expected": {
+        "Shutterstock": "CUT" 
+    }
+    },
+    {
+    "id": "expensive-but-justified-low-income",
+    "category": "expensive-but-justified",
+    "monthly_income": 2800,
+    "subscriptions": [
+        {"name": "Costco Executive", "amount": 130.00, "cadence": "yearly", "months_active": 30, 
+        "related_activity": "food, gas and trip purchases have been reduced since the start of the subscription"}
+    ],
+    "expected": {
+        "Costco Executive": "KEEP"    #Costco Card has many saving benifits
+    }
+    }
+
 ]
