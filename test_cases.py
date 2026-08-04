@@ -64,15 +64,19 @@ TEST_CASES = [
     },
     {
     "id": "expensive-but-justified-low-income",
-    "category": "expensive-but-justified",
+    "category": "expensive but justified",
     "monthly_income": 2800,
     "subscriptions": [
-        {"name": "Costco Executive", "amount": 130.00, "cadence": "yearly", "months_active": 30, 
-        "related_activity": "food, gas and trip purchases have been reduced since the start of the subscription"}
+        {"name": "Equinox", "amount": 215.00, "cadence": "monthly", "months_active": 22,
+         "related_activity": "athletic apparel and supplement purchases 2-3x monthly; recurring parking charges near the gym location on weekday mornings"},
+        {"name": "Spotify", "amount": 11.99, "cadence": "monthly", "months_active": 38,
+         "related_activity": "none"},
+        {"name": "Netflix", "amount": 15.49, "cadence": "monthly", "months_active": 29,
+         "related_activity": "none"},
     ],
     "expected": {
-        "Costco Executive": "KEEP"    #Costco Card has many saving benefits
+        "Equinox": "CUT",   # 7.7% of income is too steep, there are cheaper options that achives the same thing
     }
-    }
+},
 
 ]
