@@ -71,7 +71,7 @@ TEST_CASES = [
         "related_activity": "food, gas and trip purchases have been reduced since the start of the subscription"}
     ],
     "expected": {
-        "Costco Executive": "KEEP"    #Costco Card has many saving benifits
+        "Costco Executive": "KEEP"    #Costco Card has many saving benefits
     }
     }
 
