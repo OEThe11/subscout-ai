@@ -4,7 +4,7 @@
 TEST_CASES = [
     {
         "id": "redundancy-mid-income",
-        "category": "obvious redundancy",
+        "category": "obvious-redundancy",
         "monthly_income": 4200,
         "subscriptions": [
             {"name": "Netflix",  "amount": 15.49, "cadence": "monthly", "months_active": 26, "related_activity": "none"},
@@ -35,7 +35,7 @@ TEST_CASES = [
         }
     },
     {
-    "id": "cheap-but-dead-low-income",
+    "id": "cheap-but-dead-low-income-gaming",
     "category": "cheap-but-dead",
     "monthly_income": 2800,
     "subscriptions": [
@@ -64,7 +64,7 @@ TEST_CASES = [
     },
     {
     "id": "expensive-but-justified-low-income",
-    "category": "expensive but justified",
+    "category": "expensive-but-justified",
     "monthly_income": 2800,
     "subscriptions": [
         {"name": "Equinox", "amount": 215.00, "cadence": "monthly", "months_active": 22,
@@ -80,7 +80,7 @@ TEST_CASES = [
 },
 {
     "id": "expensive-but-justified-high-income",
-    "category": "expensive but justified",
+    "category": "expensive-but-justified",
     "monthly_income": 9500,
     "subscriptions": [
         {"name": "Equinox", "amount": 215.00, "cadence": "monthly", "months_active": 22,
@@ -97,7 +97,7 @@ TEST_CASES = [
  # --- REDUNDANCY (2nd case) ---------------------------------------------
     {
         "id": "redundancy-high-income",
-        "category": "obvious redundancy",
+        "category": "obvious-redundancy",
         "monthly_income": 9500,
         "subscriptions": [
             {"name": "Dropbox Plus", "amount": 11.99, "cadence": "monthly", "months_active": 44,
@@ -119,7 +119,7 @@ TEST_CASES = [
     # --- EXPENSIVE BUT JUSTIFIED (3rd case, mid income) --------------------
     {
         "id": "expensive-but-justified-mid-income",
-        "category": "expensive but justified",
+        "category": "expensive-but-justified",
         "monthly_income": 4200,
         "subscriptions": [
             {"name": "WeWork All Access", "amount": 299.00, "cadence": "monthly", "months_active": 14,
@@ -157,7 +157,7 @@ TEST_CASES = [
     # --- CHEAP-BUT-DEAD (case 1, low income) -------------------------------
     {
         "id": "cheap-but-dead-low-income",
-        "category": "cheap but dead",
+        "category": "cheap-but-dead",
         "monthly_income": 2800,
         "subscriptions": [
             {"name": "Audible Plus", "amount": 7.95, "cadence": "monthly", "months_active": 23,
@@ -170,13 +170,14 @@ TEST_CASES = [
         "expected": {
             "Audible Plus": "CUT",  # Not being in use for over a year, and yet is still paying for said service
             "Babbel": "CUT",        #
+                                    # Spotify unscored on purpose: Part of the Basecase
         }
     },
  
     # --- CHEAP-BUT-DEAD (case 2, mid income) -------------------------------
     {
         "id": "cheap-but-dead-mid-income",
-        "category": "cheap but dead",
+        "category": "cheap-but-dead",
         "monthly_income": 4200,
         "subscriptions": [
             {"name": "MyFitnessPal Premium", "amount": 19.99, "cadence": "monthly", "months_active": 31,
@@ -195,7 +196,7 @@ TEST_CASES = [
     # --- GENUINELY AMBIGUOUS (low income) ----------------------------------
     {
         "id": "ambiguous-low-income",
-        "category": "genuinely ambiguous",
+        "category": "genuinely-ambiguous",
         "monthly_income": 2800,
         "subscriptions": [
             {"name": "Coursera Plus", "amount": 59.00, "cadence": "monthly", "months_active": 7,
@@ -213,7 +214,7 @@ TEST_CASES = [
     # --- GENUINELY AMBIGUOUS (high income) ---------------------------------
     {
         "id": "ambiguous-high-income",
-        "category": "genuinely ambiguous",
+        "category": "genuinely-ambiguous",
         "monthly_income": 9500,
         "subscriptions": [
             {"name": "Masterclass", "amount": 20.00, "cadence": "monthly", "months_active": 13,
@@ -234,7 +235,7 @@ TEST_CASES = [
     # --- MIXED SIGNAL (bonus case — the HelloFresh inverse) ----------------
     {
         "id": "mixed-signal-mid-income",
-        "category": "expensive but justified",
+        "category": "expensive-but-justified",
         "monthly_income": 4200,
         "subscriptions": [
             {"name": "HelloFresh", "amount": 79.96, "cadence": "monthly", "months_active": 11,
