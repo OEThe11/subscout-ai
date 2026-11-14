@@ -55,6 +55,14 @@ Respond with ONLY valid JSON in this exact format:
   ]
 }}"""
 
+def parse_recommendations(raw):
+    try:
+        return json.loads(raw)["recommendations"]
+    except (json.JSONDecodeError, KeyError):
+        print(f"  PARSE FAILURE. Raw response:\n{raw}\n")
+        return []
+
+
 
 def get_recommendations(subscriptions, monthly_income):
     response = client.messages.create(
@@ -66,11 +74,7 @@ def get_recommendations(subscriptions, monthly_income):
         ]
     )
     raw = "{" + response.content[0].text
-    try:
-        return json.loads(raw)["recommendations"]
-    except (json.JSONDecodeError, KeyError):
-        print(f"  PARSE FAILURE. Raw response:\n{raw}\n")
-        return []
+    return parse_recommendations(raw)
 
 
 def run_evaluation():
