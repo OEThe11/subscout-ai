@@ -1,9 +1,10 @@
 from evaluate import parse_recommendations
 
 def test_valid_json_returns_list():
+    expected = [{"name":"Microsoft Office", "decision": "CUT", "reason": "Huge blackout yesterday. No trust in service anymore" }]
     raw = '{"recommendations": [{"name":"Microsoft Office", "decision": "CUT", "reason": "Huge blackout yesterday. No trust in service anymore" }]}'
     result = parse_recommendations(raw)
-    assert result[0]["name"] == "Microsoft Office"
+    assert result == expected
 
 
 def test_broken_json_returns_empty():
