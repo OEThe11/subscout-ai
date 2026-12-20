@@ -17,3 +17,8 @@ def test_missing_key_returns_empty():
     raw = '{"subscriptions": [{"name":"Fairlife", "decision": "KEEP", "reason": "High, Quality Protein Drink" }]}'
     result = parse_recommendations(raw)
     assert result == []
+
+
+def test_fenced_json_is_parsed():
+    raw = '```json\n{"recommendations": [{"name": "Netflix", "verdict": "KEEP"}]}\n```'
+    assert parse_recommendations(raw) == [{"name": "Netflix", "verdict": "KEEP"}]

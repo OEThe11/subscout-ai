@@ -56,8 +56,10 @@ Respond with ONLY valid JSON in this exact format:
 }}"""
 
 def parse_recommendations(raw):
+    start = raw.find("{")
+    end = raw.rfind("}")
     try:
-        return json.loads(raw)["recommendations"]
+        return json.loads(raw[start:end + 1])["recommendations"]
     except (json.JSONDecodeError, KeyError):
         print(f"  PARSE FAILURE. Raw response:\n{raw}\n")
         return []
