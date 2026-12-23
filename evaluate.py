@@ -62,7 +62,7 @@ def parse_recommendations(raw):
         return json.loads(raw[start:end + 1])["recommendations"]
     except (json.JSONDecodeError, KeyError):
         print(f"  PARSE FAILURE. Raw response:\n{raw}\n")
-        return []
+        return None
 
 
 
