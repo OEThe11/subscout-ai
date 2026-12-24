@@ -66,7 +66,7 @@ def parse_recommendations(raw):
 
 
 
-def get_recommendations(subscriptions, monthly_income):
+def get_recommendations(subscriptions, monthly_income, case_id):
     response = client.messages.create(
         model="claude-haiku-5-5",
         max_tokens=2000,
@@ -78,6 +78,15 @@ def get_recommendations(subscriptions, monthly_income):
     for block in response.content: 
         if block.type == "text":
             raw = block.text
+
+    record = {"id": case_id, "stop_reason": response.stop_reason, "raw": raw}
+    with open("raw_replies.jsonl", "a", encoding = "utf-8") as f:
+        f.write(json.dumps(record) + "\n")
+
+    if response.stop_reason != "end_turn":
+        print(f"    STOPPED EARLY: {response.stop_reason}")
+        return None
+
     return parse_recommendations(raw)
 
 
@@ -85,9 +94,15 @@ def run_evaluation():
     total = 0
     correct = 0
     failures = []
+    failed_cases = []
 
     for case in TEST_CASES:
-        recs = get_recommendations(case["subscriptions"], case["monthly_income"])
+        recs = get_recommendations(case["subscriptions"], case["monthly_income"], case["id"])
+       
+        if recs is None:
+            failed_cases.append(case["id"])
+            continue
+
         by_name = {r["name"]: r for r in recs}
 
         print(f"\n{case['id']}  [{case['category']}]")
@@ -114,7 +129,10 @@ def run_evaluation():
                 })
 
     print("\n" + "=" * 60)
-    print(f"SCORE: {correct}/{total} = {correct/total*100:.1f}%")
+    all_decisions = sum(len(c["expected"]) for c in TEST_CASES)
+    parsed = len(TEST_CASES) - len(failed_cases)
+    print(f"PARSED: {parsed}/{len(TEST_CASES)} replies   failed: {failed_cases}")
+    print(f"SCORE: {correct}/{total} = {correct/total*100:.1f}%  (on {total} of {all_decisions} decisions)")
 
     if failures:
         print("\nFAILURES BY CATEGORY:")

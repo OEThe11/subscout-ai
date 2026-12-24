@@ -1,0 +1,82 @@
+
+redundancy-mid-income  [obvious-redundancy]
+  PASS  Netflix                  KEEP
+  PASS  Hulu                     CUT
+  PASS  Max                      CUT
+
+seasonal-mid-income  [seasonal]
+  PASS  Epic Ski Pass            KEEP
+  PASS  Planet Fitness           KEEP
+
+cheap-but-dead-low-income-gaming  [cheap-but-dead]
+  FAIL  PlayStation Plus Essential expected CUT, got KEEP
+        model said: You made three PlayStation Store purchases in the last four months, which points to active use of the service at a modest $9.99 monthly cost.
+  PASS  Calm                     KEEP
+
+genuinely-ambiguous-mid-income  [genuinely-ambiguous]
+  PASS  Shutterstock             CUT
+
+expensive-but-justified-low-income  [expensive-but-justified]
+  FAIL  Equinox                  expected CUT, got KEEP
+        model said: At $215/month it is a significant share of their $2800 income, but athletic apparel and supplement purchases 2-3 times monthly and recurring weekday morning parking near the gym show active use.
+
+expensive-but-justified-high-income  [expensive-but-justified]
+  PASS  Equinox                  KEEP
+
+redundancy-high-income  [obvious-redundancy]
+  PASS  Dropbox Plus             CUT
+  PASS  Google One 2TB           CUT
+  PASS  iCloud 2TB               KEEP
+
+expensive-but-justified-mid-income  [expensive-but-justified]
+  PASS  WeWork All Access        ASK
+  PASS  Adobe Creative Cloud     KEEP
+
+seasonal-high-income  [seasonal]
+  FAIL  TurboTax Live            expected CUT, got KEEP
+        model said: Tax-related activity clusters every April (IRS payments in each of the last two years), which indicates seasonal use rather than abandonment, and at $21.99 the cost is modest.
+  PASS  MLB.TV                   KEEP
+
+cheap-but-dead-low-income  [cheap-but-dead]
+  FAIL  Audible Plus             expected CUT, got KEEP
+        model said: At $7.95 it is inexpensive, and since Audible Plus is an included catalog rather than a per-purchase service, the lack of credit or book purchases is not clear evidence of non-use.
+  FAIL  Babbel                   expected CUT, got ASK
+        model said: At $8.95 a month over 19 months, this language app costs enough to matter, and since language apps produce no transactions when used, the absence of language-related spend is uninformative, so only the user can say whether they are still studying.
+
+cheap-but-dead-mid-income  [cheap-but-dead]
+  FAIL  MyFitnessPal Premium     expected CUT, got ASK
+        model said: At $19.99/month the cost matters, and the missing gym, gear, and supplement purchases say little about whether a tracking app is being used, while unchanged grocery spend is too weak a signal to settle it either way.
+  PASS  Nintendo Switch Online   KEEP
+
+ambiguous-low-income  [genuinely-ambiguous]
+  PASS  Coursera Plus            ASK
+
+ambiguous-high-income  [genuinely-ambiguous]
+  FAIL  Masterclass              expected ASK, got KEEP
+        model said: At $20/month with 13 months of tenure, the low cost relative to income justifies keeping it despite no related transaction activity.
+  FAIL  Peloton All-Access       expected CUT, got ASK
+        model said: At $44/month the cost matters, and since streaming workouts produce no transactions, the single apparel purchase in 18 months doesn't clearly indicate whether it's being used.
+
+mixed-signal-mid-income  [expensive-but-justified]
+  PASS  HelloFresh               KEEP
+  FAIL  DoorDash DashPass        expected ASK, got KEEP
+        model said: At 6-8 DoorDash orders a month averaging $34, the $9.99 DashPass membership is clearly being used and is cheap relative to the delivery activity it supports.
+
+============================================================
+PARSED: 14/14 replies   failed: []
+SCORE: 17/26 = 65.4%  (on 26 of 26 decisions)
+
+FAILURES BY CATEGORY:
+  cheap-but-dead: 4
+    PlayStation Plus Essential: expected CUT, got KEEP
+    Audible Plus: expected CUT, got KEEP
+    Babbel: expected CUT, got ASK
+    MyFitnessPal Premium: expected CUT, got ASK
+  expensive-but-justified: 2
+    Equinox: expected CUT, got KEEP
+    DoorDash DashPass: expected ASK, got KEEP
+  genuinely-ambiguous: 2
+    Masterclass: expected ASK, got KEEP
+    Peloton All-Access: expected CUT, got ASK
+  seasonal: 1
+    TurboTax Live: expected CUT, got KEEP
