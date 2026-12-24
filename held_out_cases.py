@@ -22,8 +22,8 @@ HELD_OUT_CASES = [
              "related_activity": "iPhone purchase at the Apple Store 4 months ago"},
         ],
         "expected": {
-            "Google One 2TB": "ASK",   # 27 months, no related activity (24+ months none -> ASK)
-            "Dropbox Plus": "ASK",     # 41 months, no related activity (24+ months none -> ASK)
+            "Google One 2TB": "CUT",  # redundant with iCloud+ 2TB, which has the iPhone purchase behind it; redundancy beats age
+            "Dropbox Plus": "CUT",    # same job as iCloud+ 2TB, costs more, no activity in 41 months
         }
     },
     {
