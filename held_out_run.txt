@@ -1,0 +1,77 @@
+
+ho-redundancy-cloud-storage  [obvious-redundancy]
+  PASS  Google One 2TB           CUT
+  PASS  Dropbox Plus             CUT
+
+ho-redundancy-music-video  [obvious-redundancy]
+  PASS  Apple Music              CUT
+  FAIL  YouTube Premium          expected ASK, got KEEP
+        model said: It is the longer-tenured and more versatile of the two overlapping music services, covering ad-free video as well as music, and it is the one retained after the redundancy is resolved.
+
+ho-seasonal-pool-owner  [seasonal]
+  FAIL  Leslie's Chemical Auto-Ship expected ASK, got KEEP
+        model said: The pool supply purchases cluster consistently from May through September, which is a seasonal pattern of use rather than abandonment, and $54 a month is modest relative to a $7,800 income.
+  PASS  ESPN+                    KEEP
+
+ho-seasonal-annual-hiker  [seasonal]
+  PASS  AllTrails Plus           KEEP
+  PASS  Shopify Basic            KEEP
+
+ho-cheap-dead-reading  [cheap-but-dead]
+  FAIL  Medium                   expected ASK, got KEEP
+        model said: At $5/month with 31 months of tenure, the low cost is negligible relative to income, and reading platforms produce no transactions, so the lack of related activity says nothing about use.
+  FAIL  Paramount+ Essential     expected CUT, got ASK
+        model said: At $7.99/month this is a meaningful recurring cost, and streaming produces no related transactions when used, so the data cannot show whether the user is still watching.
+
+ho-cheap-dead-backup-trap  [cheap-but-dead]
+  FAIL  iCloud+ 50GB             expected ASK, got KEEP
+        model said: At $0.99 a month with 52 months of tenure, it is a very low cost for a long-running service with no redundancy on this list.
+  FAIL  Pandora Plus             expected ASK, got KEEP
+        model said: At $4.99 a month with 44 months of tenure, the cost is low and there is no redundancy on this list, so it does not warrant an ASK or CUT.
+
+ho-ambiguous-fitness-credits  [genuinely-ambiguous]
+  FAIL  ClassPass                expected KEEP, got ASK
+        model said: At $49/month it is a significant expense, but ClassPass bookings are paid through the app and leave no separate studio charges, and the Lululemon purchases don't clearly indicate class use, so the data doesn't show whether it's being used.
+  FAIL  Planet Fitness           expected CUT, got KEEP
+        model said: At $15/month it is low-cost relative to income and its gym access is only partly redundant with ClassPass, so there's no clear case to cut it.
+
+ho-ambiguous-delivery-math  [genuinely-ambiguous]
+  PASS  Uber One                 KEEP
+  PASS  HelloFresh               CUT
+
+ho-expensive-freelance-designer  [expensive-but-justified]
+  PASS  Adobe Creative Cloud All Apps KEEP
+  FAIL  Canva Pro                expected ASK, got CUT
+        model said: It duplicates the design capabilities of Adobe Creative Cloud, which has longer tenure and clear income-linked use, so Canva is the redundant one to cut.
+
+ho-expensive-financed-bike  [expensive-but-justified]
+  PASS  Peloton All-Access       KEEP
+  FAIL  Strava                   expected ASK, got KEEP
+        model said: At $11.99 a month with 28 months of continuous payments and no obvious redundancy with Peloton's workout content, the low cost and long tenure favor keeping it.
+
+ho-expensive-career-low-income  [expensive-but-justified]
+  PASS  Coursera Plus            KEEP
+  FAIL  Instacart+               expected ASK, got KEEP
+        model said: Orders 5 to 6 times a month over 12 months show heavy, consistent use that clearly justifies the $9.99 fee.
+
+============================================================
+PARSED: 11/11 replies   failed: []
+SCORE: 11/22 = 50.0%  (on 22 of 22 decisions)
+
+FAILURES BY CATEGORY:
+  cheap-but-dead: 4
+    Medium: expected ASK, got KEEP
+    Paramount+ Essential: expected CUT, got ASK
+    iCloud+ 50GB: expected ASK, got KEEP
+    Pandora Plus: expected ASK, got KEEP
+  expensive-but-justified: 3
+    Canva Pro: expected ASK, got CUT
+    Strava: expected ASK, got KEEP
+    Instacart+: expected ASK, got KEEP
+  genuinely-ambiguous: 2
+    ClassPass: expected KEEP, got ASK
+    Planet Fitness: expected CUT, got KEEP
+  obvious-redundancy: 1
+    YouTube Premium: expected ASK, got KEEP
+  seasonal: 1
+    Leslie's Chemical Auto-Ship: expected ASK, got KEEP

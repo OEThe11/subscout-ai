@@ -1,7 +1,9 @@
+import sys
 import os
 import json
 from anthropic import Anthropic
 from test_cases import TEST_CASES
+from held_out_cases import HELD_OUT_CASES
 
 client = Anthropic(api_key=os.environ.get("ANTHROPIC_API_KEY"))
 
@@ -90,13 +92,13 @@ def get_recommendations(subscriptions, monthly_income, case_id):
     return parse_recommendations(raw)
 
 
-def run_evaluation():
+def run_evaluation(cases):
     total = 0
     correct = 0
     failures = []
     failed_cases = []
 
-    for case in TEST_CASES:
+    for case in cases:
         recs = get_recommendations(case["subscriptions"], case["monthly_income"], case["id"])
        
         if recs is None:
@@ -129,9 +131,9 @@ def run_evaluation():
                 })
 
     print("\n" + "=" * 60)
-    all_decisions = sum(len(c["expected"]) for c in TEST_CASES)
-    parsed = len(TEST_CASES) - len(failed_cases)
-    print(f"PARSED: {parsed}/{len(TEST_CASES)} replies   failed: {failed_cases}")
+    all_decisions = sum(len(c["expected"]) for c in cases)
+    parsed = len(cases) - len(failed_cases)
+    print(f"PARSED: {parsed}/{len(cases)} replies   failed: {failed_cases}")
     print(f"SCORE: {correct}/{total} = {correct/total*100:.1f}%  (on {total} of {all_decisions} decisions)")
 
     if failures:
@@ -146,4 +148,7 @@ def run_evaluation():
 
 
 if __name__ == "__main__":
-    run_evaluation()
+    if "held-out" in sys.argv:
+        run_evaluation(HELD_OUT_CASES)
+    else:
+        run_evaluation(TEST_CASES)
