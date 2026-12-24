@@ -68,14 +68,16 @@ def parse_recommendations(raw):
 
 def get_recommendations(subscriptions, monthly_income):
     response = client.messages.create(
-        model="claude-sonnet-4-5",
+        model="claude-haiku-5-5",
         max_tokens=2000,
         messages=[
-            {"role": "user", "content": build_prompt(subscriptions, monthly_income)},
-            {"role": "assistant", "content": "{"}
+            {"role": "user", "content": build_prompt(subscriptions, monthly_income)}
         ]
     )
-    raw = "{" + response.content[0].text
+    raw = ""
+    for block in response.content: 
+        if block.type == "text":
+            raw = block.text
     return parse_recommendations(raw)
 
 
