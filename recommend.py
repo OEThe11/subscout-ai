@@ -1,3 +1,5 @@
+# Early prototype (Sonnet 4.5 with a pre-filled reply). The current version is evaluate.py.
+
 import os
 import json
 from anthropic import Anthropic
